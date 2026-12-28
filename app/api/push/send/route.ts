@@ -172,7 +172,9 @@ async function sendWeb(supabase: Db, userId: string, payload: Payload): Promise<
 
 // Téléphones (application Examplay) via le service Expo Push.
 async function sendPhone(supabase: Db, userId: string, payload: Payload): Promise<Outcome> {
-  const { data: tokens, error } = await supabase.from("push_tokens").select("id, token").eq("user_id", userId);
+  // On ne sélectionne que "token" : la table n'a pas forcément de colonne "id"
+  // (c'était la cause du 400 qui faisait échouer silencieusement tout l'envoi).
+  const { data: tokens, error } = await supabase.from("push_tokens").select("token").eq("user_id", userId);
   if (error) {
     console.error("push: lecture des jetons impossible", error.code, error.message);
     return { sent: 0, removed: 0 };
@@ -206,7 +208,7 @@ async function sendPhone(supabase: Db, userId: string, payload: Payload): Promis
     // Téléphone désinstallé / jeton périmé : on nettoie.
     const gone = tokens.filter((_, i) => tickets[i]?.details?.error === "DeviceNotRegistered");
     if (gone.length) {
-      await supabase.from("push_tokens").delete().in("id", gone.map((t) => t.id));
+      await supabase.from("push_tokens").delete().eq("user_id", userId).in("token", gone.map((t) => t.token));
     }
     return { sent: tickets.filter((t) => t.status === "ok").length, removed: gone.length };
   } catch (e) {
