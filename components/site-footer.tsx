@@ -19,7 +19,7 @@ export async function SiteFooter() {
   const t = await getT();
   return (
     <footer className="border-t border-ink/10">
-      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center sm:px-8 md:flex-row md:justify-between md:text-left">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-5 px-5 pb-[calc(1.5rem+env(safe-area-inset-bottom))] pt-8 text-center sm:px-8 lg:flex-row lg:justify-between lg:text-left">
         <div>
           <Link href="/" className="inline-flex items-center gap-2.5">
             <Image src="/logo.png" alt="" width={36} height={36} className="rounded-[9px]" />
@@ -31,10 +31,10 @@ export async function SiteFooter() {
         </div>
 
         <nav aria-label={t("Liens du pied de page")}>
-          <ul className="grid grid-cols-2 gap-x-8 text-sm font-medium md:flex md:gap-x-5">
+          <ul className="grid grid-cols-2 gap-x-8 text-sm font-medium sm:flex sm:flex-wrap sm:justify-center sm:gap-x-5">
             {links.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="inline-block py-2 text-ink/70 hover:text-brand-fg">
+                <Link href={link.href} className="inline-block whitespace-nowrap py-2 text-ink/70 hover:text-brand-fg">
                   {t(link.label)}
                 </Link>
               </li>
@@ -42,7 +42,7 @@ export async function SiteFooter() {
           </ul>
         </nav>
 
-        <div className="flex flex-col items-center gap-4 md:items-end">
+        <div className="flex flex-col items-center gap-4 lg:items-end">
           <PlayBadge label={t("Disponible sur")} />
           <ul className="flex gap-2">
             {networks.map((n) => (
