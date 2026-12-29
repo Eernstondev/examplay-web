@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import { site } from "@/lib/site";
 
 export default function ReferralPage() {
   const params = useParams<{ code: string }>();
@@ -66,9 +67,21 @@ export default function ReferralPage() {
             {code}
           </div>
         </div>
-        <p style={{ fontSize: 13, color: "#6b7694" }}>
-          L'app n'est pas encore sur le Play Store — elle arrive très bientôt.
-        </p>
+        <a
+          href={site.playStore}
+          style={{
+            display: "inline-block",
+            background: "#1746A2",
+            color: "#fff",
+            borderRadius: 999,
+            padding: "12px 22px",
+            fontSize: 15,
+            fontWeight: 600,
+            textDecoration: "none",
+          }}
+        >
+          Télécharger l’app sur Google Play
+        </a>
       </div>
     </main>
   );

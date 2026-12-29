@@ -49,7 +49,16 @@ const jsonLd = JSON.stringify([
     url: site.url,
     logo: `${site.url}/icon-512.png`,
     email: site.email,
-    sameAs: socials.map((s) => s.href),
+    sameAs: [...socials.map((s) => s.href), site.playStore],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    name: site.name,
+    operatingSystem: "Android",
+    applicationCategory: "EducationalApplication",
+    url: site.playStore,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
   },
 ]);
 

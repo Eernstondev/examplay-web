@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { AdSlot } from "@/components/ad-slot";
+import { PlayBadge } from "@/components/play-badge";
 import { getT } from "@/lib/i18n/server";
 import { ns4Tracks } from "@/lib/levels";
 
@@ -113,6 +115,20 @@ export default async function Home() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section id="app" className="scroll-mt-20 bg-brand text-white">
+        <div className={`${container} flex flex-col items-center gap-10 py-16 text-center sm:py-20 md:flex-row md:text-left`}>
+          <Image src="/icon-512.png" alt="" width={112} height={112} className="size-24 shrink-0 rounded-[26px] shadow-lg shadow-black/20 sm:size-28" />
+          <div className="flex-1">
+            <p className="text-sm font-medium text-white/70">{t("Nouveau · Android")}</p>
+            <h2 className={`${h2} mt-2`}>{t("Examplay dans ta poche.")}</h2>
+            <p className="mt-4 max-w-xl text-lg leading-relaxed text-white/80">
+              {t("Révise même sans connexion, reçois un rappel chaque jour et défie tes amis en duel. Ton compte et ta progression sont les mêmes que sur le site.")}
+            </p>
+          </div>
+          <PlayBadge label={t("Disponible sur")} className="shrink-0" />
+        </div>
       </section>
 
       <section className={`${container} border-t border-ink/10 py-20 text-center sm:py-28`}>

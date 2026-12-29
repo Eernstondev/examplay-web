@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { PlayBadge } from "@/components/play-badge";
 import { SocialIcon } from "@/components/social-icon";
 import { site, socials } from "@/lib/site";
 import { getT } from "@/lib/i18n/server";
@@ -41,21 +42,24 @@ export async function SiteFooter() {
           </ul>
         </nav>
 
-        <ul className="flex gap-2">
-          {networks.map((n) => (
-            <li key={n.label}>
-              <a
-                href={n.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={t("{name} sur {label}", { name: site.name, label: n.label })}
-                className="grid size-11 place-items-center rounded-full bg-ink/[0.05] text-ink/70 transition-colors hover:bg-brand hover:text-white"
-              >
-                <SocialIcon name={n.label} className="size-[18px]" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="flex flex-col items-center gap-4 md:items-end">
+          <PlayBadge label={t("Disponible sur")} />
+          <ul className="flex gap-2">
+            {networks.map((n) => (
+              <li key={n.label}>
+                <a
+                  href={n.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={t("{name} sur {label}", { name: site.name, label: n.label })}
+                  className="grid size-11 place-items-center rounded-full bg-ink/[0.05] text-ink/70 transition-colors hover:bg-brand hover:text-white"
+                >
+                  <SocialIcon name={n.label} className="size-[18px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   );

@@ -5,6 +5,7 @@ export const site = {
     "Examplay prépare les élèves haïtiens aux examens d'État avec des quiz corrigés tirés des annales officielles : NS4 et 9e année fondamentale. Gratuit, sur le web et sur mobile.",
   email: "examplay.officiel@gmail.com",
   whatsapp: "https://wa.me/message/3ZKPRYCMWKRSF1",
+  playStore: "https://play.google.com/store/apps/details?id=com.ernstondev.examplay",
   url: process.env.NODE_ENV === "production" ? "https://examplayedu.com" : "http://localhost:3000",
 } as const;
 
