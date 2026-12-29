@@ -5,7 +5,11 @@ import { AuthShell } from "@/components/auth-shell";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Choisis ta section" };
+export const metadata: Metadata = {
+  title: "Choisis ta section : 9e AF ou NS4",
+  description: "Commence à réviser gratuitement les examens d'État haïtiens : choisis la 9e année fondamentale ou le NS4 et ta série.",
+  alternates: { canonical: "/commencer" },
+};
 
 const tile =
   "flex min-h-36 flex-col justify-between gap-6 rounded-3xl bg-ink/[0.035] p-6 ring-1 ring-transparent transition hover:ring-brand/40 active:scale-[0.98] sm:min-h-44 sm:p-8";

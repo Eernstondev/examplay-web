@@ -3,7 +3,11 @@ import Link from "next/link";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Politique de confidentialité" };
+export const metadata: Metadata = {
+  title: "Politique de confidentialité",
+  description: "Comment Examplay collecte, utilise et protège les données de ses utilisateurs.",
+  alternates: { canonical: "/confidentialite" },
+};
 
 const collected = [
   [

@@ -6,6 +6,7 @@ import { getT } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "Nous contacter",
   description: "Joindre l'équipe Examplay par WhatsApp, e-mail ou sur les réseaux sociaux.",
+  alternates: { canonical: "/contact" },
 };
 
 const link = "inline-block py-1.5 font-medium text-brand-fg underline underline-offset-4";

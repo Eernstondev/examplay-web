@@ -4,7 +4,7 @@ import { AuthShell } from "@/components/auth-shell";
 import { ResetForm } from "@/components/reset-form";
 import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Mot de passe oublié" };
+export const metadata: Metadata = { title: "Mot de passe oublié", robots: { index: false, follow: true } };
 
 export default async function Page() {
   const t = await getT();

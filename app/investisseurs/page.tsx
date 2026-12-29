@@ -6,6 +6,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Investisseurs",
   description: "Investir dans Examplay, plateforme EdTech gratuite pour les élèves haïtiens.",
+  alternates: { canonical: "/investisseurs" },
 };
 
 export default function Page() {

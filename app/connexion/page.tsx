@@ -7,7 +7,7 @@ import { findLevel } from "@/lib/levels";
 import { createClient } from "@/lib/supabase/server";
 import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Connexion" };
+export const metadata: Metadata = { title: "Connexion", robots: { index: false, follow: true } };
 
 export default async function Page({ searchParams }: PageProps<"/connexion">) {
   const t = await getT();

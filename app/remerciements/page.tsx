@@ -6,6 +6,7 @@ import { getT } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "Remerciements",
   description: "Celles et ceux qui bâtissent Examplay, jour après jour.",
+  alternates: { canonical: "/remerciements" },
 };
 
 const thanks = [

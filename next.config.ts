@@ -1,6 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // Un seul domaine indexable : les autres adresses redirigent définitivement vers examplayedu.com.
+  async redirects() {
+    return ["www.examplayedu.com", "examplay.vercel.app"].map((host) => ({
+      source: "/:path*",
+      has: [{ type: "host" as const, value: host }],
+      destination: "https://examplayedu.com/:path*",
+      permanent: true,
+    }));
+  },
   async headers() {
     return [
       {

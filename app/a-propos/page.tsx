@@ -5,6 +5,7 @@ import { getT } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "À propos",
   description: "Examplay, la plateforme éducative conçue et opérée par URBVEC Atelier.",
+  alternates: { canonical: "/a-propos" },
 };
 
 export default async function Page() {

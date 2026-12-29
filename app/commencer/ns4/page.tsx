@@ -4,7 +4,11 @@ import { AuthShell } from "@/components/auth-shell";
 import { ns4Tracks } from "@/lib/levels";
 import { getT } from "@/lib/i18n/server";
 
-export const metadata: Metadata = { title: "Choisis ta série NS4" };
+export const metadata: Metadata = {
+  title: "Choisis ta série NS4",
+  description: "Révise le bac haïtien (NS4) selon ta série : SVT, SMP, SES ou LLA, avec les annales officielles corrigées.",
+  alternates: { canonical: "/commencer/ns4" },
+};
 
 export default async function Page() {
   const t = await getT();

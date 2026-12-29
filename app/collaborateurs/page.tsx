@@ -9,6 +9,7 @@ import { getT } from "@/lib/i18n/server";
 export const metadata: Metadata = {
   title: "Collaborateurs",
   description: "Les partenaires, experts et institutions qui accompagnent Examplay.",
+  alternates: { canonical: "/collaborateurs" },
 };
 
 // Page mise en cache ; la zone admin la rafraîchit à chaque modification.

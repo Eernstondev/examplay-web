@@ -1,7 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { AdSlot } from "@/components/ad-slot";
 import { getT } from "@/lib/i18n/server";
 import { ns4Tracks } from "@/lib/levels";
+
+export const metadata: Metadata = {
+  title: { absolute: "Examplay : réviser le NS4 et la 9e AF avec les annales officielles" },
+  alternates: { canonical: "/" },
+};
 
 const steps = [
   { title: "Choisis ta section", body: "Sélectionne ton niveau et la filière que tu prépares." },

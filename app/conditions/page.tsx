@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { LegalPage } from "@/components/legal-page";
 import { site } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Conditions générales d'utilisation" };
+export const metadata: Metadata = {
+  title: "Conditions générales d'utilisation",
+  description: "Conditions d'utilisation de la plateforme Examplay, sur le web et sur mobile.",
+  alternates: { canonical: "/conditions" },
+};
 
 export default function Page() {
   return (
